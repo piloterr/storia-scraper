@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9");
+    "query=" + Uri.EscapeDataString("https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/storia/property?" + query);
 var body = await response.Content.ReadAsStringAsync();

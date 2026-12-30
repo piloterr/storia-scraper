@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/storia/property")
-uri.query = URI.encode_www_form('query' => 'https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9')
+uri.query = URI.encode_www_form('query' => 'https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

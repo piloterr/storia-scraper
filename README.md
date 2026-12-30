@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Storia Scraper API by Piloterr – scrape Storia data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=storia-scraper"><img src="images/banner.png" alt="Storia Scraper API by Piloterr – scrape Storia data as JSON" width="100%"></a>
 </p>
 
 # Storia Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=storia-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Storia Scraper API** lets you extract public data from Storia as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Storia Property API** — Read one Storia apartment in Romania, including price, rooms, area, description, images, and seller.
-- **Storia Search API** — Search Storia apartments for sale in Romania by location or results URL, with price, rooms, and area.
+- **Storia Property API** — Read one Storia listing in Romania: price, rooms, area, floor, coordinates, full text, photos and seller.
+- **Storia Search API** — Search Storia listings in Romania by place or results URL, with price, price per m², rooms, area, floor and seller.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Storia Property API](#storia-property-api) | `/v2/storia/property` | 100 | Read one Storia apartment in Romania, including price, rooms, area, description, images, and seller. |
-| [Storia Search API](#storia-search-api) | `/v2/storia/search` | 100 | Search Storia apartments for sale in Romania by location or results URL, with price, rooms, and area. |
+| [Storia Property API](#storia-property-api) | `/v2/storia/property` | 100 | Read one Storia listing in Romania |
+| [Storia Search API](#storia-search-api) | `/v2/storia/search` | 100 | Search Storia listings in Romania by place or results URL, with price, price per m², rooms, area, floor and seller. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=storia-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Storia Property API
 
-Read one Storia apartment in Romania, including price, rooms, area, description, images, and seller.
+Read one Storia listing in Romania: price, rooms, area, floor, coordinates, full text, photos and seller.
 
 `GET | POST https://api.piloterr.com/v2/storia/property` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Storia apartment in Romania, including price, rooms, area, description,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Storia property URL. |
+| `query` | string | ✅ | URL of one Storia listing, with /oferta/ in its path. A results URL is rejected. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/storia/property",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9",
+        "query": "https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q",
     },
     timeout=120,
 )
@@ -114,7 +114,7 @@ type StoriaProperty = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9",
+  "query": "https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/storia/property?${params}`, {
@@ -135,7 +135,7 @@ POST https://api.piloterr.com/v2/storia/property
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9"}
+{"query": "https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q"}
 ```
 </details>
 
@@ -145,42 +145,43 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "10849327",
-  "url": "https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9",
-  "name": "Apartament 4 Camere Unic Triplea Residence | 126 mp utili | 2 parcări",
-  "floor": "4",
-  "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6ImYwbzNnenV0eXpyci1FQ09TWVNURU0iLCJ3IjpbeyJmbiI6I…",
-  "price": 339000,
-  "rooms": 4,
+  "id": "10868146",
+  "url": "https://www.storia.ro/ro/oferta/apartament-2-camere-bloc-nou-lift-parcare-subterana-et-5-8-floresti-IDJBiG",
+  "name": "Apartament 2 camere, bloc nou, lift, parcare subterana,et.5/8 Floresti",
+  "floor": "5",
+  "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6ImFjNTlqNDZkZnQydzMtQVJPIiwidyI6W3siZm4iOiIzdzU2N…",
+  "price": 114000,
+  "rooms": 2,
   "images": [
-    "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6ImYwbzNnenV0eXpyci1FQ09TWVNURU0iLCJ3IjpbeyJmbiI6I…"
+    "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6ImFjNTlqNDZkZnQydzMtQVJPIiwidyI6W3siZm4iOiIzdzU2N…",
+    "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6IjBxbHJhbHdzdDh1ZS1BUk8iLCJ3IjpbeyJmbiI6IjN3NTY2e…"
   ],
-  "market": "secondary",
-  "street": "Aleea Muza Adormita",
-  "area_sqm": 125,
+  "market": "primary",
+  "street": "Strada Eroilor",
+  "area_sqm": 45,
   "currency": "EUR",
-  "latitude": 44.423416,
-  "location": "Brancusi, Sectorul 6, Bucuresti",
-  "longitude": 26.00699,
-  "posted_at": "2026-12-14",
+  "latitude": 46.736763,
+  "location": "Floresti, Floresti, Cluj",
+  "longitude": 23.481895,
+  "posted_at": "2026-12-28",
   "attributes": [
     {
       "name": "m",
-      "value": "125 m²"
+      "value": "45 m²"
     },
     {
       "name": "market",
-      "value": "secondary"
+      "value": "primary"
     }
   ],
-  "updated_at": "2026-12-18",
-  "year_built": 2019,
-  "description": "Pinwell Realty vă propune spre vânzare o proprietate cu o poveste aparte în Triplea Residence: două apartamente de câte două camere, reun…",
+  "updated_at": "2026-12-28",
+  "year_built": 2025,
+  "description": "Apartament 2 camere in bloc nou! Finisaje noi! Floresti, zona Eroilor. Blocul are si lift, loc de joaca pentru copiii, in apropiere de mi…",
   "seller_name": "example",
   "seller_type": "agency",
   "transaction": "sell",
-  "price_display": "339 000 €",
-  "price_per_sqm": 2712
+  "price_display": "114 000 €",
+  "price_per_sqm": 2533.33
 }
 ```
 
@@ -188,35 +189,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `floor` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `rooms` | integer |  |
-| `images` | string[] |  |
-| `market` | string |  |
-| `street` | string |  |
-| `area_sqm` | integer |  |
-| `currency` | string |  |
-| `latitude` | number |  |
-| `location` | string |  |
-| `longitude` | number |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Listing identifier. |
+| `url` | string | Listing URL. |
+| `name` | string | Listing title. |
+| `floor` | string | Floor. |
+| `image` | string | First photo. |
+| `price` | integer | Asking price or monthly rent, null when hidden. |
+| `rooms` | integer | Number of rooms. |
+| `images` | string[] | All photos. |
+| `market` | string | primary or secondary market, or null. |
+| `street` | string | Street name. |
+| `area_sqm` | integer | Area in square metres. |
+| `currency` | string | Currency code. |
+| `latitude` | number | Latitude. |
+| `location` | string | District, sector or town, and county. |
+| `longitude` | number | Longitude. |
+| `posted_at` | string | Posting date. |
+| `attributes[]` | object[] | Listing characteristics as name and value. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `updated_at` | string |  |
-| `year_built` | integer |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `seller_type` | string |  |
-| `transaction` | string |  |
+| `updated_at` | string | Last change date. |
+| `year_built` | integer | Construction year. |
+| `description` | string | Full listing text. |
+| `seller_name` | string | Seller or agency name. |
+| `seller_type` | string | Kind of seller, such as agency, developer or private. |
+| `transaction` | string | sell or rent. |
 
 ## Storia Search API
 
-Search Storia apartments for sale in Romania by location or results URL, with price, rooms, and area.
+Search Storia listings in Romania by place or results URL, with price, price per m², rooms, area, floor and seller.
 
 `GET | POST https://api.piloterr.com/v2/storia/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -224,7 +225,7 @@ Search Storia apartments for sale in Romania by location or results URL, with pr
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Location keyword or a Storia results URL. |
+| `query` | string | ✅ | A place name such as bucuresti or cluj, or a Storia results URL. A place name searches apartments for sale. A results URL is read as given, including its page value. |
 
 ### Python example
 
@@ -237,7 +238,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/storia/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "bucuresti",
+        "query": "cluj",
     },
     timeout=120,
 )
@@ -281,7 +282,7 @@ type StoriaSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "bucuresti",
+  "query": "cluj",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/storia/search?${params}`, {
@@ -302,7 +303,7 @@ POST https://api.piloterr.com/v2/storia/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "bucuresti"}
+{"query": "cluj"}
 ```
 </details>
 
@@ -314,32 +315,52 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "10849327",
-      "url": "https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9",
-      "name": "Apartament 4 Camere Unic Triplea Residence | 126 mp utili | 2 parcări",
-      "floor": "4",
-      "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6ImYwbzNnenV0eXpyci1FQ09TWVNURU0iLCJ3IjpbeyJmbiI6I…",
-      "price": 339000,
-      "rooms": 4,
-      "area_sqm": 125,
+      "id": "10864772",
+      "url": "https://www.storia.ro/ro/oferta/ocazie-garsoniera-de-vanzare-apahida-suprafta-40-mp-82500euro-IDJAqg",
+      "name": "Ocazie!Garsoniera de vanzare Apahida,suprafta 40 mp ,82500euro.",
+      "floor": "3",
+      "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6InhtbGhza24zcm9hdy1BUk8iLCJ3IjpbeyJmbiI6IjN3NTY2e…",
+      "price": 82500,
+      "rooms": 1,
+      "area_sqm": 40,
       "currency": "EUR",
-      "location": "Brancusi, Sectorul 6, Bucuresti",
-      "posted_at": "2026-12-14",
+      "location": "Apahida, Apahida, Cluj",
+      "posted_at": "2026-12-24",
       "seller_name": "example",
       "seller_type": "agency",
       "transaction": "sell",
-      "price_display": "339 000 €",
-      "price_per_sqm": 2712,
+      "price_display": "82 500 €",
+      "price_per_sqm": 2062.5,
       "property_type": "apartment",
-      "price_per_sqm_display": "2712 €/m²"
+      "price_per_sqm_display": "2062.5 €/m²"
+    },
+    {
+      "id": "10862635",
+      "url": "https://www.storia.ro/ro/oferta/apartament-2-camere-decomandate-etaj-1-orientat-vest-cartier-zorilo-IDJzRN",
+      "name": "Apartament 2 camere decomandate, etaj 1, orientat Vest, cartier Zorilo",
+      "floor": "1",
+      "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6InJva3BmZWtzZ3R4czMtRUNPU1lTVEVNIiwidyI6W3siZm4iO…",
+      "price": 160000,
+      "rooms": 2,
+      "area_sqm": 52,
+      "currency": "EUR",
+      "location": "Zorilor, Cluj-Napoca, Cluj",
+      "posted_at": "2026-12-22",
+      "seller_name": "example",
+      "seller_type": "agency",
+      "transaction": "sell",
+      "price_display": "160 000 €",
+      "price_per_sqm": 3076.92,
+      "property_type": "apartment",
+      "price_per_sqm_display": "3076.92 €/m²"
     }
   ],
   "pagination": {
-    "next": "https://www.storia.ro/ro/rezultate/vanzare/apartament/toata-romania?page=2",
+    "next": "https://www.storia.ro/ro/rezultate/vanzare/apartament/cluj?page=2",
     "page": 1,
     "per_page": 37,
-    "total_pages": 2035,
-    "total_results": 73260
+    "total_pages": 241,
+    "total_results": 8650
   }
 }
 ```
@@ -348,7 +369,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, name, url, price, price_display, currency, price_per_sqm, location, rooms, area_sqm, floor, property_type, transaction, posted_at, ima |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -364,10 +385,10 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].seller_type` | string |  |
 | `results[].transaction` | string |  |
 | `results[].price_display` | string |  |
-| `results[].price_per_sqm` | integer |  |
+| `results[].price_per_sqm` | number |  |
 | `results[].property_type` | string |  |
 | `results[].price_per_sqm_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (listings returned), total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -401,7 +422,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Storia plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Storia plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=storia-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -417,7 +438,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/storia/property` **100**, `/v2/storia/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/storia/property` **100**, `/v2/storia/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=storia-scraper) for plans.
 
 ### What data does the Storia API return?
 
@@ -445,31 +466,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=storia-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=storia-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=storia-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=storia-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Storia is a trademark of its respective owner. This repository is not affiliated with or endorsed by Storia. Examples are released under the MIT license.</sub>

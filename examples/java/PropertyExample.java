@@ -14,7 +14,7 @@ public class PropertyExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9");
+        String query = "query=" + enc("https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/storia/property?" + query))

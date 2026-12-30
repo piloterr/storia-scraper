@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php property.php
 
 $params = http_build_query([
-    'query' => 'https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9',
+    'query' => 'https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/storia/property?' . $params);

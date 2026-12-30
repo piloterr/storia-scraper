@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.storia.ro/ro/oferta/apartament-4-camere-unic-triplea-residence-126-mp-utili-2-parcri-IDJvp9")
+	params.Set("query", "https://www.storia.ro/ro/oferta/apartament-2-camere-militari-residence-comision-50-IDJA5q")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/storia/property?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
